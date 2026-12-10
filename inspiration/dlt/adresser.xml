@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<adresser>
+  <adresse>
+    <id>1</id>
+    <vejnavn>Søndergade</vejnavn>
+    <husnummer>12</husnummer>
+    <postnummer>8000</postnummer>
+  </adresse>
+  <adresse>
+    <id>2</id>
+    <vejnavn>Vestergade</vejnavn>
+    <husnummer>3</husnummer>
+    <postnummer>8200</postnummer>
+  </adresse>
+</adresser>

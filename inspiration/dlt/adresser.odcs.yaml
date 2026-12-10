@@ -1,0 +1,23 @@
+apiVersion: v3.1.0
+kind: DataContract
+id: 30445b0e-b999-4469-94cf-29b6a845231d
+version: 1.0.0
+status: draft
+name: Kursusadresser
+schema:
+  - name: adresser
+    physicalType: file
+    properties:
+      - name: id
+        logicalType: string
+        required: true
+        primaryKey: true
+      - name: vejnavn
+        logicalType: string
+        required: true
+      - name: husnummer
+        logicalType: string
+        required: true
+      - name: postnummer
+        logicalType: string
+        required: true

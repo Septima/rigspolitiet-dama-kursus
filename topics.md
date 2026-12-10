@@ -1,5 +1,54 @@
 # Dag 1
 
+## Python, projektforståelse og dlt
+
+**Foreløbigt oplæg** – rækkefølge og tider er et udgangspunkt for den videre
+planlægning. Slides og øvelser er endnu ikke færdige.
+
+### Forslag til tidsfordeling
+
+330 minutter aktiv undervisning og øvelser. Pauser og frokost kommer oveni.
+
+| Tid | Emne og arbejdsform |
+| --- | --- |
+| 20 min. | Introduktion: mål, arbejdsform og dagens dataflow |
+| 40 min. | Projektforståelse: navigér i en kodebase og følg dataflowet |
+| 45 min. | Fra dataaftale til datavarehus: dataflow og filkilder i CSV, JSON og XML |
+| 50 min. | dlt: resources, pipelines og indlæsning til SQL Server |
+| 15 min. | Python i den eksisterende arkitektur: integration, ansvar og afvikling |
+| 40 min. | Datakvalitet: omsæt aftalte regler til validering |
+| 30 min. | Logging og afvikling: følg et job og forstå fejl |
+| 90 min. | Samlet praktisk case: et simpelt load-scenarie |
+
+### Formål og progression
+
+Deltagerne tager udgangspunkt i en eksisterende Python-kodebase og følger
+dataflowet fra dataaftale eller eventuel datakontrakt, via filkilde og
+dlt-pipeline, til SQL Server og videre mod datavarehuset. SQL Server er
+undervisningens eksempel på en destination; den faktiske arkitektur skal
+afklares. Først undersøger deltagerne et eksempel, derefter arbejder de med
+afgrænsede ændringer og til sidst et samlet load-scenarie.
+
+ODCS er en mulig ramme for eksempler på datakontrakter, ikke en antagelse om
+at alle kilder har en kontrakt, eller at dlt automatisk håndhæver den. Deltagerne
+undersøger, hvordan Python-koden passer ind i den eksisterende arkitektur.
+Logging og datakvalitet introduceres i relation til indlæsningen. Dag 2 bygger
+videre med struktur, tests, fejlfinding og Git.
+
+### Materialer
+
+- [Slides – under opbygning](slides/dag1/slides.md)
+- [Lærernoter – under opbygning](slides/dag1/teacher-notes.md)
+- [Øvelsesvejledning – under opbygning](slides/dag1/oevelsesvejledning.md)
+- [Øvelsesmaterialer](ovelser/dag1/README.md)
+- [dlt-inspiration](inspiration/dlt/README.md)
+
+Projektforståelse, datakvalitet og logging har slides, lærernoter og
+selvstændige øvelser. dlt-afsnittet har en generel introduktion og
+demonstration; en selvstændig øvelse mangler. Dataflow, filkilder, arkitektur
+og det samlede load-scenarie er foreløbige skitser. De øvrige opgaver og
+løsninger, kursuskodebasen og adgangen til SQL Server skal afklares og
+udarbejdes, før hele dagen er klar til undervisning.
 
 # Dag 2
 
