@@ -6,10 +6,9 @@ håndtere en konflikt. Eksemplerne bruger VS Code på Windows og Bitbucket i
 browseren. Git-flowet er det samme på andre platforme, men menuer og navne kan
 variere.
 
-Brug et **øvelsesrepository**, som du har fået adgang til. Udfør ikke
-øvelsestrinnene i et produktionsrepository. Den tilhørende kursusøvelse findes
-i [øvelsesvejledningen til dag 2](./oevelsesvejledning.md#øvelse-1--git-jeres-første-pull-request-og-konflikt).
-
+Brug vejledningen som opslagsværk, eller følg arbejdsgangen fra start til slut.
+Hvis du vil afprøve en ukendt handling, så brug et testrepository frem for et
+produktionsrepository.
 
 ## Overblik: fra ændring til fælles kode
 
@@ -31,11 +30,11 @@ Klon repository → opdatér main → opret branch
 
 ## 1. Før du begynder
 
-Du skal have Git og VS Code installeret, adgang til holdets repository og
+Du skal have Git og VS Code installeret, adgang til repositoryet og
 eventuelt de loginoplysninger, organisationen kræver. Git er indbygget i
 VS Codes brugerflade, men selve Git-programmet skal være installeret separat.
-Spørg underviseren om repositoryets adresse og hovedbranchens navn; her bruges
-`main` som eksempel.
+Find repositoryets klonadresse på Git-platformen, og kontrollér navnet på
+projektets hovedbranch. Her bruges `main` som eksempel.
 
 1. Åbn VS Code, og vælg **Terminal → New Terminal**.
 2. Kontrollér, at Git er tilgængeligt:
@@ -51,17 +50,17 @@ Spørg underviseren om repositoryets adresse og hovedbranchens navn; her bruges
    git config user.email
    ```
 
-   Mangler de, så spørg underviseren, hvilke værdier du skal bruge. I et åbent
-   repository kan du sætte dem **kun for dette repository**:
+   Mangler de, kan du sætte dem **kun for det åbne repository**:
 
    ```powershell
    git config --local user.name "Dit navn"
    git config --local user.email "din-arbejdsmail@example.dk"
    ```
 
-   Brug dine egne oplysninger. De identificerer afsenderen af et commit og er
-   ikke det samme som login til Bitbucket. Hvis du ikke har et repository åbent
-   endnu, kan du sætte dem efter kloningen i næste afsnit.
+   Brug dit navn og den e-mailadresse, der skal knyttes til dine commits, efter
+   organisationens retningslinjer. De identificerer afsenderen af et commit og
+   er ikke det samme som login til Bitbucket. Hvis du ikke har et repository
+   åbent endnu, kan du sætte dem efter kloningen i næste afsnit.
 
 
 ![Git-version i terminalen](img/git-vejledning/01-git-terminal.png)
@@ -73,13 +72,14 @@ Spørg underviseren om repositoryets adresse og hovedbranchens navn; her bruges
 Kloning opretter en lokal kopi af et eksisterende fjernrepository med dets
 historik. Du skal normalt kun klone én gang.
 
-1. Åbn holdets repository på Bitbucket, og kopiér adressen via **Clone**.
+1. Åbn repositoryet på Bitbucket, og kopiér adressen via **Clone**.
 2. I VS Code: Tryk `Ctrl+Shift+P` for at åbne kommandopaletten.
 3. Skriv og vælg **Git: Clone**. Indsæt adressen.
 4. Vælg en lokal mappe, hvor kopien skal ligge. Vælg derefter **Open**, når
    VS Code spørger, om repositoryet skal åbnes.
-5. Hvis du bliver bedt om login eller adgang, følg organisationens
-   fremgangsmåde. Spørg underviseren ved adgangsfejl.
+5. Hvis du bliver bedt om login, følg organisationens fremgangsmåde. Ved
+   adgangsfejl skal du kontrollere adressen, din autentifikation og din
+   adgang til repositoryet.
 
 Har du allerede en lokal kopi, skal du i stedet vælge **File → Open Folder**
 og åbne repositoryets mappe. Klon ikke igen bare for at hente nye ændringer.
@@ -100,14 +100,16 @@ vælge det rigtige i **Source Control**.
 3. Under **Changes** vises ændringer, der ikke er staged. Under
    **Staged Changes** vises dem, der er valgt til næste commit. Sektionerne
    kan være skjult, når de er tomme.
-4. Klik på en ændret fil for at åbne en **diff**: Her sammenlignes tidligere
-   og nuværende indhold. Rødt markerer typisk fjernet indhold og grønt tilføjet.
+4. Klik på en ændret, tidligere sporet fil under **Changes** for at åbne
+   diff-editoren. Her sammenlignes den valgte version med arbejdsfilen.
+   Rødt markerer typisk fjernet indhold og grønt tilføjet. En ny, usporet
+   fil har ingen tidligere Git-version at sammenligne med.
 
 En fil kan have både staged og ikke-staged ændringer, hvis du redigerer den
 igen efter staging. Undersøg derfor begge sektioner.
 
-![Git-version i terminalen](img/git-vejledning/03-source-control-diff.png)
-> Vis Source Control med en opdigtet ændret fil og diff-editoren ved siden af.
+![Source Control og diff-editoren](img/git-vejledning/03-source-control-diff.png)
+> Source Control viser ændrede filer; diff-editoren viser ændringerne i den valgte fil.
 
 ## 4. Hent nyt og opret en branch
 
@@ -115,18 +117,19 @@ Start fra en opdateret hovedbranch, så dit arbejde bygger på den nyeste fælle
 kode. **Pull** ændrer din lokale branch og kan give konflikt, hvis der er
 lokale ændringer; undersøg dem først.
 
-1. Se efter ændringer i Source Control. Er der ufærdigt arbejde, så commit
-   det på den rigtige branch eller bed om hjælp, før du skifter.
+1. Se efter ændringer i Source Control. Er der ufærdigt arbejde, så gennemgå
+   det og commit det på den rigtige branch, før du skifter. Skift ikke branch,
+   før du ved, hvad der skal ske med ændringerne.
 2. Klik på branchens navn nederst, og vælg `main` – eller den hovedbranch,
-   holdet bruger.
+   projektet bruger.
 3. Åbn `Ctrl+Shift+P` → **Git: Pull**. Kontrollér, at operationen lykkes.
 4. Klik igen på branchens navn → **Create new branch...**.
-5. Skriv et beskrivende, unikt navn, fx `kursist/ret-vejnavn`, og tryk Enter.
+5. Skriv et beskrivende, unikt navn, fx `feature/ret-vejnavn`, og tryk Enter.
    Den nye branch oprettes fra den branch, du står på, og bliver aktiv.
 6. Kontrollér navnet nederst i VS Code.
 
 En branch oprettet her er først **lokal**. Den deles ikke, før den publiceres.
-Følg holdets navngivning og regler for branches.
+Følg projektets navngivning og regler for branches.
 
 
 ![Git-version i terminalen](img/git-vejledning/04-opret-branch.png)
@@ -134,8 +137,7 @@ Følg holdets navngivning og regler for branches.
 
 ## 5. Ret, gennemgå og vælg ændringer
 
-1. Åbn en fil, som underviseren har anvist, fx en øvelsesfil, og lav en lille
-   ændring. Gem med `Ctrl+S`.
+1. Åbn den fil, du vil ændre, foretag ændringen, og gem med `Ctrl+S`.
 2. Åbn **Source Control**, og klik på filen under **Changes**.
 3. Gennemgå diffen: Er det kun den ønskede ændring? Har du undgået
    adgangskoder, tokens, personoplysninger og andre følsomme data?
@@ -178,23 +180,25 @@ stands og kontrollér, hvad der vil komme med, før du accepterer.
 
 **Sync Changes** er ikke det samme som kun push: Den henter og integrerer først
 ændringer og sender derefter dine commits. Vælg en eksplicit handling, når du
-vil vide præcis, hvad der sker. Hvis push afvises, så læs fejlbeskeden og få
-hjælp til at hente og integrere de nye ændringer. Brug ikke force push som
-standardløsning.
+vil vide præcis, hvad der sker. Hvis push afvises, fordi fjernbranchen er
+opdateret, så hent ændringerne med **Git: Fetch**, gennemgå dem, og integrér
+dem efter teamets arbejdsgang, før du prøver at pushe igen. Brug ikke force
+push til at omgå afvisningen.
 
 ## 8. Opret en pull request og få review
 
-I kurset bruges Bitbucket i browseren til pull requests. Det kræver, at din
-branch er pushet, og at du har adgang til repositoryet.
+Eksemplet bruger Bitbucket i browseren til pull requests. Det kræver, at din
+branch er pushet, og at du har adgang til repositoryet. På andre platforme
+kan knapperne hedde eller være placeret anderledes.
 
 1. Åbn repositoryet på Bitbucket, og vælg **Pull requests** → **Create pull
    request**. Knappens placering kan variere mellem Bitbucket-versioner.
-2. Vælg din branch som **source** og holdets hovedbranch, fx `main`, som
+2. Vælg din branch som **source** og projektets målbranch, fx `main`, som
    **destination**. Kontrollér begge navne.
 3. Skriv en titel og en kort beskrivelse af **hvad** og **hvorfor**.
 4. Tilføj en reviewer, hvis det er muligt, og opret pull requesten.
 5. Revieweren åbner ændringerne, fx **Diff**, læser dem og kommenterer eller
-   godkender efter holdets regler.
+   godkender efter projektets regler.
 6. Skal du rette noget, så bliv på samme branch, lav ændringen, commit og push
    igen. Pull requesten opdateres med de nye commits.
 7. Når eventuelle checks og godkendelser er på plads, merges pull requesten
@@ -218,7 +222,7 @@ merge. Følg repositoryets regler for review og merge.
 
 At en pull request er merget på Bitbucket, opdaterer ikke i sig selv din
 lokale `main`. Du kan slette en gammel branch senere, når du har kontrolleret,
-at den er merget, og at holdets regler tillader det.
+at den er merget, og at projektets regler tillader det.
 
 > **Screenshot: `09-opdater-main.png`**
 > Vis `main` i statuslinjen og kommandopaletten med **Git: Pull**. Brug et
@@ -276,8 +280,9 @@ nødvendigvis hele Git-merge-operationen. Er du usikker på status, så kør
 `git status` i terminalen.
 
 Vil du afbryde en igangværende merge, kan du vælge **Git: Abort Merge**.
-Det fjerner arbejdet med konfliktløsningen; gem eventuelle rettelser, du vil
-beholde, først. Bed om hjælp, hvis der var lokale ændringer før merge.
+Det fjerner arbejdet med konfliktløsningen; kopiér eventuelle rettelser, du vil
+beholde, først. Git kan muligvis ikke genskabe alle ikke-committede ændringer
+fra før merge.
 
 > **Screenshot: `11-merge-konflikt.png`**
 > Vis en opdigtet konflikt med **Merge Changes** og merge-editorens
@@ -299,13 +304,15 @@ ikke. Undgå at omskrive delt historik eller force-pushe uden en aftalt proces.
 
 ### Eksempel: revert af et almindeligt commit
 
-Brug kun dette på en aftalt øvelsesændring:
+Følgende fremgangsmåde gælder et almindeligt commit, der allerede er en del
+af `main`. Kontrollér først, at den valgte ændring må fortrydes:
 
 1. Kontrollér, at der ikke er ufærdige lokale ændringer. Opdatér `main`,
    og opret en ny branch som i afsnit 4.
 2. Find det **almindelige commit**, der skal fortrydes, i Source Control Graph.
    Kontrollér ændringerne og kopiér commit-id'et. Er det et merge-commit,
-   så stop og spørg underviseren; det kræver valg af en forælder.
+   så stop: En revert af et merge-commit kræver valg af den forælder, der
+   skal bevares.
 3. Åbn terminalen i repositoryet, og erstat pladsholderen med id'et:
 
    ```powershell
@@ -319,8 +326,9 @@ Brug kun dette på en aftalt øvelsesændring:
    igangværende revert kan du bruge `git revert --abort`; arbejdet med
    konfliktløsningen går tabt.
 
-Et eksempel på revert af et **merge-commit** findes i
-[øvelsesvejledningens løsninger](./oevelsesvejledning.md#løsninger).
+Ved revert af et **merge-commit** skal du først identificere den korrekte
+forælder og følge projektets proces. Se
+[Git-dokumentationen om revert](https://git-scm.com/docs/git-revert).
 
 > **Screenshot: `12-unstage-discard.png`**
 > Vis forskellen på **Unstage Changes** og **Discard Changes** i Source
@@ -332,10 +340,10 @@ Et eksempel på revert af et **merge-commit** findes i
 | Situation | Undersøg først |
 | --- | --- |
 | VS Code finder ikke Git | Virker `git --version` i terminalen? Er Git installeret? Genstart evt. VS Code efter installation. |
-| Clone, pull eller push giver adgangsfejl | Er adressen rigtig, og har du adgang? Følg organisationens loginmetode, eller spørg underviseren. Del ikke tokens i chat eller screenshots. |
-| Du kan ikke skifte branch | Er der lokale ændringer, som vil blive overskrevet? Undersøg Source Control og `git status`; commit på den rigtige branch eller bed om hjælp. |
-| Push afvises | Er fjernbranchen ændret siden sidst? Læs beskeden og aftal, hvordan ændringerne hentes og integreres. |
-| Der er konflikt | Åbn **Merge Changes**, undersøg begge sider, og følg afsnit 11. Bed om hjælp, hvis operationen er en rebase eller du er i tvivl. |
+| Clone, pull eller push giver adgangsfejl | Kontrollér adresse, autentifikation og adgang til repositoryet. Følg organisationens loginmetode, og kontakt repositoryets administrator, hvis du mangler rettigheder. Del ikke tokens. |
+| Du kan ikke skifte branch | Undersøg Source Control og `git status` for lokale ændringer, der kan blive overskrevet. Gennemgå og commit dem på den rigtige branch, før du skifter. |
+| Push afvises | Læs fejlbeskeden. Er fjernbranchen ændret, så fetch og gennemgå ændringerne, før du integrerer dem efter projektets arbejdsgang. |
+| Der er konflikt | Åbn **Merge Changes**, undersøg begge sider, og følg afsnit 11 for merge. Ved rebase skal rebase-operationen fortsættes eller afbrydes særskilt; se [VS Codes konfliktvejledning](https://code.visualstudio.com/docs/sourcecontrol/merge-conflicts). |
 | En fil mangler i Changes | Er filen gemt, ignoreret af Git eller placeret uden for repositoryet? Kontrollér også, at det rigtige repository er åbent. |
 
 ## Hurtigt opslag
@@ -366,7 +374,7 @@ Et eksempel på revert af et **merge-commit** findes i
 
 **Git** holder styr på ændringer og historik. **GitHub** og **Bitbucket** er
 platforme til at dele repositories og samarbejde. `main`, `origin` og
-`min-branch` er eksempler; brug holdets faktiske navne.
+`min-branch` er eksempler; brug projektets faktiske navne.
 
 ### Det daglige flow
 
@@ -405,10 +413,10 @@ til kopien. Gem filer før staging.
   operation. Ved en merge: commit og push bagefter.
 - **Fortryd:** Unstage med **−** uden at miste ændringen. **Discard** kan
   slette arbejde. Et delt commit fortrydes normalt med **revert** på en ny
-  branch – spørg ved merge-commits.
+  branch. Merge-commits kræver valg af den forælder, der skal bevares.
 - **Sikkerhed:** Commit aldrig hemmeligheder. Er en hemmelighed committet,
   kontakt den ansvarlige og få den udskiftet; historikken gemmer den stadig.
 
 **Genveje:** `Ctrl+Shift+G` = Source Control · `Ctrl+Shift+P` = kommandopalet.
-Er du i tvivl, så start med `git status` og spørg, før du kasserer ændringer
-eller omskriver delt historik.
+Er du i tvivl, så start med `git status`, og undersøg ændringerne, før du
+kasserer arbejde eller omskriver delt historik.
