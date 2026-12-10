@@ -6,6 +6,10 @@ Denne vejledning hører til dagens slides. Den beskriver hver øvelse mere udfø
 
 Prøv selv først. Løsningerne er der til at sammenligne med bagefter, eller hvis I sidder helt fast. Der er ofte flere gode løsninger. Det vigtigste er, at I kan forklare jeres valg.
 
+Som supplement findes selvstændige praktiske vejledninger til
+[Git i VS Code](./git-vejledning-vscode.md) og
+[Python i VS Code](./python-vejledning-vscode.md).
+
 ## Indhold
 
 - [Før I starter](#før-i-starter)
